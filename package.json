@@ -1,0 +1,13 @@
+{
+  "name": "bashiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack social network with profiles, photo posts, reactions, and private messaging.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "test": "node --experimental-sqlite --test"
+  }
+}
