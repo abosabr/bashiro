@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Bashiro brings your people and your moments closer.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Bashiro — your people, your place</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <section id="auth-view" class="auth-view"></section>
+    <div id="app-shell" class="app-shell" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" data-action="home"><span class="brand-mark">b</span><span>bashiro</span></a>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="people-search" type="search" placeholder="Find your people" autocomplete="off"></label>
+        <nav class="top-actions" aria-label="Main navigation">
+          <button class="icon-button active" data-action="home" aria-label="Home">⌂</button>
+          <button class="icon-button" data-action="messages" aria-label="Messages">✉</button>
+          <button class="user-chip" data-action="my-profile"><span class="avatar avatar-small" id="header-avatar"></span><span id="header-name"></span></button>
+          <button class="icon-button" data-action="logout" aria-label="Sign out">↗</button>
+        </nav>
+      </header>
+      <main class="layout">
+        <aside class="left-column">
+          <section class="profile-mini card" id="profile-mini"></section>
+          <nav class="side-nav card" aria-label="Your shortcuts">
+            <button data-action="home" class="side-link selected"><span>⌂</span> News feed</button>
+            <button data-action="messages" class="side-link"><span>✉</span> Messages</button>
+            <button data-action="my-profile" class="side-link"><span>◉</span> My profile</button>
+          </nav>
+          <p class="side-caption">YOUR SPACE, YOUR PEOPLE.</p>
+        </aside>
+        <section class="feed-column">
+          <div id="feed-view"></div>
+          <div id="profile-view" hidden></div>
+        </section>
+        <aside class="right-column">
+          <section class="card welcome-card">
+            <div class="section-kicker">A LITTLE CLOSER</div>
+            <h2>Good things grow<br>when we share.</h2>
+            <p>Drop a note, share a moment, or say hello to someone new.</p>
+            <button class="text-button" data-action="focus-composer">Share a moment <span>→</span></button>
+          </section>
+          <section class="card people-card">
+            <div class="section-heading"><div><div class="section-kicker">COMMUNITY</div><h2>People to know</h2></div></div>
+            <div id="people-list" class="people-list"></div>
+          </section>
+          <section class="card conversation-card">
+            <div class="section-heading"><div><div class="section-kicker">YOUR INBOX</div><h2>Recent chats</h2></div><button class="quiet-button" data-action="messages">See all</button></div>
+            <div id="conversation-list" class="conversation-list"></div>
+          </section>
+        </aside>
+      </main>
+      <footer class="footer">Bashiro <span>·</span> A little more connected</footer>
+    </div>
+    <div id="modal-root"></div>
+  </body>
+</html>
